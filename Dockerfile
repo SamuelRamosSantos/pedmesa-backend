@@ -5,7 +5,7 @@
 # =============================================================
 
 # ---- Estágio 1: compila o TypeScript ----
-FROM node:26.13.1-alpine3.24 AS build
+FROM node:26.14.0-alpine3.24 AS build
 
 WORKDIR /app
 
@@ -19,7 +19,7 @@ COPY src ./src
 RUN npm run build
 
 # ---- Estágio 2: só o necessário para rodar ----
-FROM node:26.13.1-alpine3.24 AS runtime
+FROM node:26.14.0-alpine3.24 AS runtime
 
 ENV NODE_ENV=production
 WORKDIR /app
